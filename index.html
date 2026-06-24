@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="REN0TIC Soluciones Tecnológicas E.I.R.L. - Servicios tecnológicos, redes, soporte y desarrollo.">
+  <meta name="description" content="RENOTIC Soluciones Tecnológicas E.I.R.L. - Servicios tecnológicos, redes, soporte y desarrollo.">
   <title>RENOTIC | Soluciones Tecnológicas E.I.R.L.</title>
   <link rel="icon" type="image/png" href="assets/logo-renotic.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,7 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-theme="dark">
+  <canvas id="techCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="page-glow glow-one"></div>
   <div class="page-glow glow-two"></div>
 
@@ -41,6 +43,7 @@
     </div>
 
     <div class="signal-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="side-status"><span class="status-pulse"></span><span>ESTADO DEL SISTEMA</span><strong>OPERATIVO</strong></div>
     <div class="side-footer">RUC: 20612567221 · E.I.R.L.</div>
   </aside>
 
@@ -60,6 +63,7 @@
             <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
             <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
             <li class="nav-item"><a class="nav-link" href="#proceso">Proceso</a></li>
+            <li class="nav-item me-lg-1"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro" title="Cambiar tema"><i class="bi bi-sun-fill"></i><span class="theme-toggle-text">Claro</span></button></li>
             <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm px-3" href="#contacto">Contáctanos <i class="bi bi-arrow-up-right ms-1"></i></a></li>
           </ul>
         </div>
@@ -85,8 +89,8 @@
           </div>
           <div class="col-xl-5">
             <div class="hero-visual reveal">
-              <div class="dashboard-card main-dashboard">
-                <div class="card-top"><span>REN0TIC / SYSTEM STATUS</span><i class="bi bi-three-dots"></i></div>
+              <div class="dashboard-card main-dashboard"><div class="dashboard-scan" aria-hidden="true"></div>
+                <div class="card-top"><span>RENOTIC / SYSTEM STATUS</span><i class="bi bi-three-dots"></i></div>
                 <div class="d-flex align-items-center justify-content-between mt-4">
                   <div><p class="mb-1 text-muted-custom">Infraestructura</p><h3 class="mb-0">Operativa</h3></div>
                   <div class="progress-ring"><span>98%</span></div>
@@ -120,12 +124,12 @@
       <div class="container px-lg-5">
         <div class="section-heading reveal"><p class="eyebrow text-brand">NUESTROS SERVICIOS</p><h2>Tecnología pensada para hacer crecer tu operación.</h2><p>Integramos conocimiento técnico, cercanía y enfoque práctico para resolver lo que tu empresa necesita hoy.</p></div>
         <div class="row g-4 mt-1">
-          <div class="col-md-6 col-xl-4 reveal"><article class="service-card"><div class="service-icon"><i class="bi bi-diagram-3-fill"></i></div><h3>Redes e infraestructura</h3><p>Diseño, implementación y optimización de redes, cableado estructurado, servidores y conectividad empresarial.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
-          <div class="col-md-6 col-xl-4 reveal"><article class="service-card featured"><div class="service-icon"><i class="bi bi-code-square"></i></div><h3>Desarrollo de software</h3><p>Sistemas web, automatizaciones, APIs, dashboards y plataformas creadas según tus procesos.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
-          <div class="col-md-6 col-xl-4 reveal"><article class="service-card"><div class="service-icon"><i class="bi bi-shield-check"></i></div><h3>Seguridad tecnológica</h3><p>Buenas prácticas, protección de equipos, control de accesos, respaldos y continuidad operativa.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
-          <div class="col-md-6 col-xl-4 reveal"><article class="service-card"><div class="service-icon"><i class="bi bi-headset"></i></div><h3>Soporte TI</h3><p>Atención técnica, mantenimiento preventivo y correctivo para tus equipos, usuarios y servicios.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
-          <div class="col-md-6 col-xl-4 reveal"><article class="service-card"><div class="service-icon"><i class="bi bi-cloud-arrow-up"></i></div><h3>Nube y respaldo</h3><p>Organización de archivos, copias de seguridad y soluciones en nube para trabajar con tranquilidad.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
-          <div class="col-md-6 col-xl-4 reveal"><article class="service-card"><div class="service-icon"><i class="bi bi-bar-chart-line"></i></div><h3>Consultoría tecnológica</h3><p>Diagnóstico, hoja de ruta y recomendaciones claras para tomar mejores decisiones de inversión TI.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="service-card tilt-card"><div class="service-icon"><i class="bi bi-diagram-3-fill"></i></div><h3>Redes e infraestructura</h3><p>Diseño, implementación y optimización de redes, cableado estructurado, servidores y conectividad empresarial.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="service-card featured tilt-card"><div class="service-icon"><i class="bi bi-code-square"></i></div><h3>Desarrollo de software</h3><p>Sistemas web, automatizaciones, APIs, dashboards y plataformas creadas según tus procesos.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="service-card tilt-card"><div class="service-icon"><i class="bi bi-shield-check"></i></div><h3>Seguridad tecnológica</h3><p>Buenas prácticas, protección de equipos, control de accesos, respaldos y continuidad operativa.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="service-card tilt-card"><div class="service-icon"><i class="bi bi-headset"></i></div><h3>Soporte TI</h3><p>Atención técnica, mantenimiento preventivo y correctivo para tus equipos, usuarios y servicios.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="service-card tilt-card"><div class="service-icon"><i class="bi bi-cloud-arrow-up"></i></div><h3>Nube y respaldo</h3><p>Organización de archivos, copias de seguridad y soluciones en nube para trabajar con tranquilidad.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="service-card tilt-card"><div class="service-icon"><i class="bi bi-bar-chart-line"></i></div><h3>Consultoría tecnológica</h3><p>Diagnóstico, hoja de ruta y recomendaciones claras para tomar mejores decisiones de inversión TI.</p><a href="#contacto">Conocer más <i class="bi bi-arrow-right"></i></a></article></div>
         </div>
       </div>
     </section>
@@ -133,7 +137,7 @@
     <section id="nosotros" class="about-section section-space">
       <div class="container px-lg-5">
         <div class="row align-items-center g-5">
-          <div class="col-lg-6 reveal"><div class="about-visual"><div class="about-grid"></div><div class="about-panel"><div class="about-panel-top"><i class="bi bi-cpu"></i><span>REN0TIC / LAB</span></div><div class="about-code"><span>01</span> Diagnóstico<br><span>02</span> Estrategia<br><span>03</span> Implementación<br><span>04</span> Acompañamiento</div></div><div class="about-badge"><strong>+ Tecnología</strong><span>con propósito</span></div></div></div>
+          <div class="col-lg-6 reveal"><div class="about-visual"><div class="about-grid"></div><div class="about-panel"><div class="about-panel-top"><i class="bi bi-cpu"></i><span>RENOTIC / LAB</span></div><div class="about-code"><span>01</span> Diagnóstico<br><span>02</span> Estrategia<br><span>03</span> Implementación<br><span>04</span> Acompañamiento</div></div><div class="about-badge"><strong>+ Tecnología</strong><span>con propósito</span></div></div></div>
           <div class="col-lg-6 reveal"><p class="eyebrow text-brand">SOBRE RENOTIC</p><h2 class="display-title">Somos tu aliado para una operación más inteligente.</h2><p class="lead-muted">RENOTIC Soluciones Tecnológicas E.I.R.L. trabaja para convertir necesidades tecnológicas en servicios claros, confiables y sostenibles.</p><p>Escuchamos primero, analizamos con criterio y proponemos soluciones que realmente se adapten a tu organización, presupuesto y objetivos.</p><div class="check-grid mt-4"><div><i class="bi bi-check2-circle"></i> Atención personalizada</div><div><i class="bi bi-check2-circle"></i> Enfoque en resultados</div><div><i class="bi bi-check2-circle"></i> Soluciones escalables</div><div><i class="bi bi-check2-circle"></i> Acompañamiento técnico</div></div></div>
         </div>
       </div>
